@@ -1,0 +1,22 @@
+csv_path: ./results/paper/combined_results_filtered.csv
+output_dir: ./results/paper/paired_bootstrap
+reference_method: rpaddle
+compare_with: all
+metrics:
+- accuracy
+- auroc
+- aupr
+mode: after_outlier_average
+accuracy_outlier_levels:
+- 0
+- 5
+- 10
+- 15
+detection_outlier_levels:
+- 5
+- 10
+- 15
+n_bootstrap: 10000
+confidence_level: 0.95
+random_state: 42
+exclude_dinov3: true

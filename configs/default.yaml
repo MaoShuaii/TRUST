@@ -1,0 +1,303 @@
+# Stable experiment defaults.
+#
+# IMPORTANT REPRODUCIBILITY NOTE
+# ------------------------------
+# `reproducibility.seed` is the experiment seed used before each
+# shot/outlier condition. Keep this value unchanged to reproduce the
+# same random episode sequence under the same code, data, feature files,
+# backbone ordering, and software environment.
+#
+# CLI --seed overrides this value for a specific run.
+#
+# Dataset roots, split files, and feature roots are centralized in
+# configs/datasets.yaml.
+#
+device: auto
+experiment:
+  num_trials: 100
+  output_root: ./supplementary_results
+  shots:
+  - 5
+  - 10
+  - 15
+  outliers:
+  - 0
+  - 5
+  - 10
+  - 15
+episode:
+  N_way: 20
+  N_eff: 5
+  N_query_per_class: 15
+data:
+  dataset_config: ./configs/datasets.yaml
+methods:
+- name: paddle
+  function: paddle
+  enabled: true
+  params:
+    iterations: 100
+    alpha: 75
+- name: bdcspn
+  function: bdcspn
+  enabled: true
+  params:
+    num_NN: 1
+- name: tim
+  function: tim
+  enabled: true
+  params:
+    iter: 50
+    lr: 0.0001
+    temp: 15.0
+    loss_weights:
+    - 1.0
+    - 0.3
+    - 1.0
+    normalize: true
+- name: alpha_tim
+  function: alpha_tim
+  enabled: true
+  params:
+    iter: 50
+    lr: 0.0001
+    temp: 15.0
+    loss_weights:
+    - 1.0
+    - 1.0
+    - 1.0
+    entropies:
+    - Shannon
+    - Shannon
+    - Shannon
+    alpha_values:
+    - 5.0
+    - 7.0
+    - 5.0
+    normalize: true
+- name: oslo
+  function: oslo
+  enabled: true
+  params:
+    inference_steps: 20
+    lambda_s: 1.0
+    lambda_z: 1.0
+    ema_weight: 1.0
+    use_inlier_latent: true
+    normalize: true
+- name: laplacianshot
+  function: laplacianshot
+  enabled: true
+  params:
+    knn: 3
+    lmd: 0.7
+    iter: 20
+    norm_type: L2N
+    proto_rect: false
+    temp: 100.0
+- name: ici
+  function: ici
+  enabled: true
+  params:
+    step: 5
+    max_iter: 100
+    reduce: pca
+    d: 5
+    C: 10
+    classifier: lr
+    normalize: true
+- name: rpaddle
+  function: rpaddle
+  enabled: true
+  params:
+    beta: 1.5
+- name: rpaddle_identity
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: identity
+- name: rpaddle_diagonal
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: diagonal
+- name: rpaddle_trace_class
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_class
+- name: rpaddle_trace_global
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+- name: rpaddle_trace_global_alpha_0.01
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    alpha_trace: 0.01
+- name: rpaddle_trace_global_alpha_0.1
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    alpha_trace: 0.1
+- name: rpaddle_trace_global_alpha_10.0
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    alpha_trace: 10.0
+- name: rpaddle_trace_global_alpha_100.0
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    alpha_trace: 100.0
+- name: rpaddle_theta_1
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    theta_init: 1.0
+- name: rpaddle_theta_10
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    theta_init: 10.0
+- name: rpaddle_theta_1000
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    theta_init: 1000.0
+- name: rpaddle_gamma_0.1
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    cov_coef: 0.1
+- name: rpaddle_gamma_0.001
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    cov_coef: 0.001
+- name: rpaddle_gamma_0.0001
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    cov_coef: 0.0001
+- name: rpaddle_gamma_0.5
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: full
+    cov_coef: 0.5
+- name: rpaddle_trace_global_gamma_0.1
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    cov_coef: 0.1
+- name: rpaddle_trace_global_gamma_0.001
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    cov_coef: 0.001
+- name: rpaddle_trace_global_gamma_0.0001
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    cov_coef: 0.0001
+- name: rpaddle_trace_global_gamma_0.5
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 1.5
+    q_estimation: trace_global
+    cov_coef: 0.5
+- name: rpaddle_fixed_scale
+  function: rpaddle_fixed_scale
+  enabled: false
+  params:
+    beta: 1.5
+- name: rpaddle_fixed_scale_theta_10
+  function: rpaddle_fixed_scale
+  enabled: false
+  params:
+    beta: 1.5
+    theta_init: 10.0
+- name: rpaddle_fixed_scale_theta_100
+  function: rpaddle_fixed_scale
+  enabled: false
+  params:
+    beta: 1.5
+    theta_init: 100.0
+- name: rpaddle_fixed_scale_theta_1
+  function: rpaddle_fixed_scale
+  enabled: false
+  params:
+    beta: 1.5
+    theta_init: 1.0
+- name: rpaddle_beta
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 2.0
+- name: rpaddle_beta_without_theta
+  function: rpaddle_without_theta
+  enabled: false
+  params:
+    beta: 2.0
+- name: rpaddle_beta_fixed_scale
+  function: rpaddle_fixed_scale
+  enabled: false
+  params:
+    beta: 2.0
+- name: rpaddle_beta_grad
+  function: rpaddle_grad
+  enabled: false
+  params: {}
+- name: rpaddle_beta_identity
+  function: rpaddle
+  enabled: false
+  params:
+    beta: 2.0
+    use_Q: false
+- name: rpaddle_beta_identity_without_theta
+  function: rpaddle_without_theta
+  enabled: false
+  params:
+    beta: 2.0
+    use_Q: false
+- name: rpaddle_beta_identity_grad
+  function: rpaddle_grad
+  enabled: false
+  params:
+    use_Q: false
+reproducibility:
+  seed: 0

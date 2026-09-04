@@ -1,0 +1,14 @@
+parent_dir: ./supplementary_results
+output_dir: ./results/paper
+shot_filter:
+- 5
+- 10
+- 15
+outlier_filter:
+- 0
+- 5
+- 10
+- 15
+exclude_backbones:
+- dinov3
+fixed_backbone: null

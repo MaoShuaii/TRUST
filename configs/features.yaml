@@ -1,0 +1,10 @@
+# Feature/model extraction defaults only.
+# Dataset paths and split files live in configs/datasets.yaml.
+
+model_set: paper
+models: null
+batch_size: 64
+num_workers: 4
+device: cuda
+normalize: true
+overwrite: false

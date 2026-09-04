@@ -1,0 +1,52 @@
+# Dataset and feature-location configuration.
+#
+# Project convention
+# ------------------
+# Raw datasets and their split definitions live together:
+#
+#   data/
+#     DTD/
+#       <images ...>
+#       train.csv
+#       val.csv
+#       test.csv
+#
+#     OxfordPets/
+#       <images ...>
+#       split.json
+#
+# Precomputed representations are generated under:
+#
+#   features/<dataset>/<split>/
+#
+# e.g.
+#   features/DTD/test/test_dinov2_base_cls.pt
+#   features/OxfordPets/test/test_dinov2_base_cls.pt
+#
+# Supported split_type values:
+#   imagefolder
+#   csv          : one CSV with a split column
+#   csv_files    : separate train.csv / val.csv / test.csv
+#   json_split   : one JSON with train/val/test keys
+#   pickle_split : one pickle with train/val/test keys
+#
+# The default split used by both feature extraction and experiments is test.
+#
+default_split: test
+datasets:
+  DTD:
+    root: ./data/dtd
+    split_type: json_split
+    split_file: ./data/dtd/split_zhou_DescribableTextures.json
+    json:
+      path_col: filename
+      label_col: label
+    feature_root: ./features/DTD
+  OxfordPets:
+    root: ./data/OxfordPets
+    split_type: json_split
+    split_file: ./data/OxfordPets/split_zhou_OxfordPets.json
+    json:
+      path_col: filename
+      label_col: label
+    feature_root: ./features/OxfordPets

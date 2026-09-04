@@ -1,0 +1,10 @@
+numpy
+pandas
+pillow
+pyyaml
+scikit-learn
+scipy
+torch
+torchvision
+tqdm
+transformers
